@@ -1,0 +1,112 @@
+# SanctumExempt .gitignore
+# started this march-ish, kept adding to it every time i committed something stupid
+# see also: the incident with the IRS e-file PIN (never again, JIRA-8827)
+
+# --- environment & secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+secrets.yml
+secrets.yaml
+config/credentials.yml.enc
+config/master.key
+
+# tax credentials — Benedikt almost pushed these last quarter
+irs_credentials/
+efin_certs/
+efile_pin.txt
+990t_auth*
+tcc_token*
+tmf_creds*
+
+# IRS EFTS certs, do NOT commit these ever
+# (Yemi learned the hard way, CR-2291)
+*.cer
+*.crt
+!ca-bundle.crt
+
+# --- the PHP file ---
+# don't look at utils/legacy_filer.php
+# it works, I don't know why, do not touch it
+# пожалуйста не трогай
+utils/legacy_filer.php
+utils/old/
+utils/tmp_*
+
+# --- dependencies ---
+vendor/
+node_modules/
+.pnp
+.pnp.js
+
+# --- build artifacts ---
+dist/
+build/
+out/
+*.compiled.js
+*.min.js.map
+
+# --- ide / editor ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- logs & local state ---
+*.log
+logs/
+*.pid
+*.seed
+tmp/
+temp/
+.cache/
+.parcel-cache/
+
+# --- test output & coverage ---
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+junit.xml
+
+# --- database local dumps ---
+# after the prod restore incident i am now very careful about this
+# (see: #441, the week we don't talk about)
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+db/backups/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+.eggs/
+
+# --- misc shame ---
+scratch/
+notes/
+my_notes*
+todo_personal*
+# 为什么我还留着这些文件
+wip_*
+FIXME_*
+DELETEME*
+*.bak
+*.orig
